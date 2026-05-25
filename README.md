@@ -30,6 +30,34 @@ More install options (claude.ai web, OpenClaw, manual) in the [Install](#install
 
 Zero config. Reddit, HN, Polymarket, and GitHub work immediately. Run it once and the setup wizard unlocks X, YouTube, TikTok, and more in 30 seconds.
 
+## Quick Start From This Repo
+
+If you cloned this repository or are working from your own fork, install the local skill into your Agent Skills host:
+
+```bash
+npx skills add . -g -y
+```
+
+Then run it from a supported host with the slash command:
+
+```text
+/last30days AI video tools
+```
+
+For development or scripting, you can run the Python engine directly:
+
+```bash
+uv run python skills/last30days/scripts/last30days.py "AI video tools" --emit=compact
+```
+
+Run the test suite with:
+
+```bash
+uv run pytest
+```
+
+Slash commands do not pass shell pipes or flags through like a terminal command. Use `/last30days <topic>` inside the host, and use the direct `uv run python ...` form when you need CLI flags, pipes, or automation.
+
 ---
 
 Reddit upvotes. X likes. YouTube transcripts. TikTok engagement. Polymarket odds backed by real money and insider information. That's millions of people voting with their attention and their wallets every day. /last30days searches all of it in parallel, scores it by what real people actually engage with, and an AI agent judge synthesizes it into one brief.
