@@ -269,6 +269,15 @@ def build_parser() -> argparse.ArgumentParser:
         default=30,
         help="Number of days to look back for research (default: 30, watchlist uses 90)",
     )
+    parser.add_argument(
+        "--lookback-hours",
+        dest="lookback_hours",
+        type=int,
+        help=(
+            "Number of hours to look back. Internally rounded up to whole days "
+            "because most source APIs accept YYYY-MM-DD date bounds."
+        ),
+    )
     parser.add_argument("--auto-resolve", action="store_true",
                         help="Use web search to discover subreddits/handles before planning (for platforms without WebSearch)")
     parser.add_argument("--github-user", help="GitHub username for person-mode search (e.g., steipete)")
@@ -606,6 +615,15 @@ def main() -> int:
 
     if not topic:
         parser.print_usage(sys.stderr)
+        return 2
+
+    if args.lookback_hours is not None:
+        if args.lookback_hours <= 0:
+            sys.stderr.write("[last30days] --lookback-hours must be greater than 0.\n")
+            return 2
+        args.lookback_days = max(1, (args.lookback_hours + 23) // 24)
+    elif args.lookback_days <= 0:
+        sys.stderr.write("[last30days] --lookback-days must be greater than 0.\n")
         return 2
 
     synthesis_md = None
